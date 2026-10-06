@@ -1,0 +1,14 @@
+# Scratch and test data
+scratch_*
+*.log
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/

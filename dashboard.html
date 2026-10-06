@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTrack AI - Cold-Chain & Computer Vision Platform</title>
+  <meta name="description" content="Enterprise IoT Food Cold-Chain Telemetry, Hardware Buzzer Controller, and Computer Vision Spoilage Inspection Platform.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🍗</text></svg>">
+  <link rel="stylesheet" href="styles.css?v=culinary_executive_v2">
+</head>
+<body>
+  <!-- Ambient Atmospheric Backdrop Glows -->
+  <div class="ambient-glow-orb glow-cyan"></div>
+  <div class="ambient-glow-orb glow-emerald"></div>
+  <div class="ambient-glow-orb glow-violet"></div>
+  <div class="cyber-grid-overlay"></div>
+
+  <div class="app-shell-container">
+      <!-- ======================================================================
+         TOP EXECUTIVE CLINICAL-GRADE HEADER BAR
+         ====================================================================== -->
+    <header class="app-top-header">
+      <div class="header-container">
+        
+        <!-- Brand Crest -->
+        <div class="header-brand">
+          <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;" title="Go to FreshTrack AI Landing Page">
+            <div class="brand-crest">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <div class="brand-title">
+                <span>FreshTrack</span>
+                <span class="brand-ai-badge">AI</span>
+              </div>
+              <span class="brand-tagline">HOTEL &amp; RESTAURANT KITCHEN COMPLIANCE</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Center: Quick Food Profile Switcher -->
+        <div class="header-food-selector">
+          <span class="hfs-label">Monitored Food:</span>
+          <div class="food-selector-box">
+            <select id="food-profile-select" class="profile-dropdown">
+              <option value="chicken" selected>🍗 Poultry (Chicken Breast)</option>
+              <option value="cooked_meal">🍳 Prepared Meal (Eggs / Toast / Rice)</option>
+              <option value="bread">🍞 Bakery (Bread &amp; Pastry)</option>
+              <option value="fish">🐟 Seafood (Salmon Fillet)</option>
+              <option value="beef">🥩 Red Meat (Beef Cut)</option>
+              <option value="cheese">🧀 Dairy (Soft Cheese)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Header Action Controls -->
+        <div class="header-actions">
+          <a href="index.html" class="btn btn-outline btn-micro" style="text-decoration: none; padding: 7px 14px;" id="btn-landing-nav" title="Return to Landing Page">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Home
+          </a>
+
+          <button id="btn-serial-connect" class="btn-header-sensor" title="Connect physical temperature sensor">
+            <span class="status-dot" id="connection-status-dot"></span>
+            <span id="serial-btn-label">Connect USB Sensor</span>
+          </button>
+
+          <button id="btn-sound-toggle" class="btn-header-icon" title="Toggle Alarm Audio">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         FLOATING EXECUTIVE SUB-NAVIGATION PILL BAR
+         ====================================================================== -->
+    <div class="floating-nav-wrapper">
+      <nav class="floating-nav-pill-bar" id="feature-nav-tabs">
+        <button class="nav-tab active" data-page="page-overview" id="tab-overview">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+          <span>Overview Dashboard</span>
+        </button>
+        <button class="nav-tab" data-page="page-camera" id="tab-camera">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <span>Food Freshness Camera</span>
+        </button>
+        <button class="nav-tab" data-page="page-buzzer" id="tab-buzzer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span>Kitchen Audio Alarm</span>
+        </button>
+        <button class="nav-tab" data-page="page-testing" id="tab-testing">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          <span>Food Quality Samples</span>
+        </button>
+        <button class="nav-tab" data-page="page-haccp" id="tab-haccp">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Health &amp; Safety Logs</span>
+        </button>
+        <button class="nav-tab" data-page="page-hardware" id="tab-hardware">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line></svg>
+          <span>Refrigerator Sensor Setup</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ======================================================================
+         MAIN APPLICATION DISPLAY (CENTERED WORKSPACE)
+         ====================================================================== -->
+    <div class="app-main-content">
+      <main class="page-content-wrapper">
+
+        <!-- ==================================================================
+             PAGE 1: DASHBOARD / CENTRAL OVERVIEW
+             ================================================================== -->
+        <section class="feature-page active" id="page-overview">
+        
+        <!-- KPI METRICS SUMMARY ROW -->
+        <div class="kpi-banner-grid">
+          <!-- Card 1: Temperature -->
+          <div class="executive-kpi-card" id="kpi-temp-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Cold Storage Temperature</span>
+              <span class="kpi-badge font-mono" id="stat-temp-f">38.8°F</span>
+            </div>
+            <div class="kpi-main-val">
+              <span class="kpi-huge-number font-mono" id="stat-temp-c">3.8</span>
+              <span class="kpi-unit-sign">°C</span>
+            </div>
+            <div class="kpi-bottom">
+              <span class="status-pill safe" id="kpi-temp-tag">Cold Chain Verified (&le; 4.5°C)</span>
+              <span class="live-pulse" title="Telemetry live stream active"></span>
+            </div>
+          </div>
+
+          <!-- Card 2: Relative Humidity -->
+          <div class="executive-kpi-card" id="kpi-humidity-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Storage Humidity</span>
+              <span class="kpi-badge font-mono">Sensor</span>
+            </div>
+            <div class="kpi-main-val">
+              <span class="kpi-huge-number font-mono" id="stat-humidity">64.5</span>
+              <span class="kpi-unit-sign">% RH</span>
+            </div>
+            <div class="kpi-bottom">
+              <span class="status-pill safe" id="stat-condensation-risk">Optimal Moisture (&le; 75%)</span>
+              <span class="kpi-subtext">No Condensation Risk</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Multimodal Food Safety Verdict -->
+          <div class="executive-kpi-card verdict-card" id="kpi-verdict-card">
+            <div class="kpi-top">
+              <span class="kpi-label">HACCP Food Safety Verdict</span>
+              <span class="verdict-pill-badge" id="decision-pill">COMPLIANT</span>
+            </div>
+            <div class="verdict-heading-row">
+              <span class="verdict-bullet" id="stage-icon-fresh">●</span>
+              <h3 class="verdict-title-text" id="stage-main-title">FRESH &amp; SAFE</h3>
+            </div>
+            <p class="verdict-action-memo" id="shelf-immediate-action">Refrigerated cold chain verified. Food is safe for consumption.</p>
+            <div class="kpi-bottom">
+              <span class="kpi-subtext" id="shelf-life-hours">Est. Shelf-Life: ~ 48 - 72 Hours</span>
+              <span class="chip-accent font-mono" id="overview-food-badge">🍗 Chicken</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REAL-TIME TELEMETRY WAVEFORM & PROFILE DETAILS -->
+        <div class="dashboard-two-col">
+          <!-- Left: Waveform Chart -->
+          <div class="dashboard-panel">
+            <div class="panel-topbar">
+              <div class="panel-header-titles">
+                <h2>Live Temperature Monitor</h2>
+                <span class="panel-sub">Continuous cold storage temperature tracking</span>
+              </div>
+              <div class="panel-action-group">
+                <span class="legend-tag safe"><span class="legend-dot green"></span>Safe (&le; <span id="legend-thresh-safe">4.5</span>°C)</span>
+                <span class="legend-tag danger"><span class="legend-dot red"></span>Abuse (&gt; <span id="legend-thresh-danger">12.0</span>°C)</span>
+                <button class="btn-micro" id="btn-pause-graph">Pause</button>
+                <button class="btn-micro" id="btn-clear-graph">Clear</button>
+              </div>
+            </div>
+
+            <div class="chart-viewport-box">
+              <canvas id="telemetryCanvas" width="900" height="280"></canvas>
+              <div class="chart-floating-badge">
+                <span class="green-indicator-dot"></span>
+                <span id="chart-packet-rate">Live Sensor Feed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Food Safety Specifications & Quick Actions -->
+          <div class="dashboard-panel">
+            <div class="panel-topbar">
+              <div class="panel-header-titles">
+                <h2>Active Food Profile &amp; Control Limits</h2>
+                <span class="panel-sub" id="profile-hazard-note">Bacterial growth risk above safe temperature</span>
+              </div>
+            </div>
+
+            <div class="profile-spec-list">
+              <div class="spec-row">
+                <span class="spec-label">Safe Cold Storage Ceiling:</span>
+                <strong class="font-mono text-green" id="profile-safe-val">&le; 4.0°C</strong>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Critical Abuse Threshold:</span>
+                <strong class="font-mono text-red" id="profile-danger-val">&gt; 10.0°C</strong>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Standard Refrigerated Life:</span>
+                <span class="font-mono" id="profile-life-val">48 - 72 Hours</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Health Risk Type:</span>
+                <span class="font-mono" id="profile-hazard-val">Pathogenic Bacteria</span>
+              </div>
+            </div>
+
+            <!-- Quick Action Hub -->
+            <div class="quick-action-hub">
+              <button class="quick-btn" id="btn-quick-camera">
+                <span class="qb-icon">📷</span>
+                <div class="qb-text">
+                  <strong>Open Vision Camera</strong>
+                  <span>Scan food for freshness & spoilage</span>
+                </div>
+              </button>
+              <button class="quick-btn" id="btn-quick-buzzer">
+                <span class="qb-icon">🔊</span>
+                <div class="qb-text">
+                  <strong>Trigger Buzzer Test</strong>
+                  <span>Test the safety alarm speaker</span>
+                </div>
+              </button>
+              <button class="quick-btn" id="btn-quick-log">
+                <span class="qb-icon">📋</span>
+                <div class="qb-text">
+                  <strong>Record HACCP Audit Sample</strong>
+                  <span>Store snapshot in compliance registry</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================================================================
+           PAGE 2: COMPUTER VISION CAMERA & FOOD SPOILAGE SCANNER
+           ================================================================== -->
+      <section class="feature-page" id="page-camera">
+        <div class="camera-studio-layout">
+          
+          <!-- Viewfinder Column -->
+          <div class="studio-left">
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <div class="sch-left">
+                  <h2>Food Freshness Scanner</h2>
+                  <span class="sch-sub">Camera-based food quality inspection</span>
+                </div>
+                <span class="status-pill neutral" id="camera-status-tag">Ready</span>
+              </div>
+
+              <!-- In-Studio Food Profile Quick Select -->
+              <div class="camera-food-picker-bar">
+                <label for="camera-food-select" class="cfp-label">Inspecting Food:</label>
+                <select id="camera-food-select" class="camera-food-dropdown">
+                  <option value="chicken" selected>🍗 Poultry (Chicken Breast)</option>
+                  <option value="cooked_meal">🍳 Prepared Meal (Eggs / Toast / Rice)</option>
+                  <option value="bread">🍞 Bakery (Bread & Pastry)</option>
+                  <option value="fish">🐟 Seafood (Salmon Fillet)</option>
+                  <option value="beef">🥩 Red Meat (Beef Cut)</option>
+                  <option value="cheese">🧀 Dairy (Soft Cheese)</option>
+                </select>
+              </div>
+
+              <!-- Source Tabs -->
+              <div class="vision-tab-switch">
+                <button class="v-tab active" id="tab-webcam">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                  Laptop Webcam
+                </button>
+                <button class="v-tab" id="tab-datasets">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  Test Datasets
+                </button>
+                <label class="v-tab upload-tab" id="tab-upload">
+                  <input type="file" id="input-image-upload" accept="image/*" class="hidden">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Upload File
+                </label>
+              </div>
+
+              <!-- Optical Viewfinder Box -->
+              <div class="viewfinder-frame" id="viewfinder-container">
+                <video id="camera-video" autoplay playsinline muted class="camera-stream-video hidden"></video>
+                <img id="sample-image-view" class="sample-image-preview" alt="Food Sample">
+                <canvas id="camera-overlay-canvas" class="overlay-canvas-layer"></canvas>
+
+                <!-- Optical Reticle -->
+                <div class="optical-target-reticle">
+                  <div class="corner-reticle tl"></div>
+                  <div class="corner-reticle tr"></div>
+                  <div class="corner-reticle bl"></div>
+                  <div class="corner-reticle br"></div>
+                  <div class="reticle-crosshair"></div>
+                  <div class="reticle-sweep-laser" id="scan-laser-line"></div>
+                </div>
+
+                <div class="viewfinder-caption-overlay" id="viewfinder-hint">
+                  Point camera at food sample or select a test dataset below
+                </div>
+              </div>
+
+              <!-- Dataset Shelf (Shown when Test Datasets selected) -->
+              <div class="dataset-sample-shelf" id="dataset-samples-shelf">
+                <span class="shelf-label">Try a sample image:</span>
+                <div class="dataset-pills-row">
+                  <button class="dataset-btn active" data-sample="fresh_chicken"><span>🍗</span> Fresh Chicken</button>
+                  <button class="dataset-btn" data-sample="spoiled_chicken"><span>🤢</span> Spoiled Chicken</button>
+                  <button class="dataset-btn" data-sample="fresh_bread"><span>🍞</span> Fresh Bread</button>
+                  <button class="dataset-btn" data-sample="moldy_bread"><span>🍞</span> Moldy Bread</button>
+                  <button class="dataset-btn" data-sample="fresh_fish"><span>🐟</span> Fresh Salmon</button>
+                  <button class="dataset-btn" data-sample="spoiled_fish"><span>🥀</span> Spoiled Fish</button>
+                  <button class="dataset-btn" data-sample="fresh_cheese"><span>🧀</span> Fresh Cheese</button>
+                  <button class="dataset-btn" data-sample="moldy_cheese"><span>🍄</span> Moldy Cheese</button>
+                  <button class="dataset-btn" data-sample="keyboard_desk"><span>⌨️</span> Keyboard (Non-Food)</button>
+                  <button class="dataset-btn" data-sample="smartphone_device"><span>📱</span> Phone (Non-Food)</button>
+                  <button class="dataset-btn" data-sample="human_hand"><span>✋</span> Hand (Non-Food)</button>
+                </div>
+              </div>
+
+              <!-- Controls Toolbar -->
+              <div class="camera-control-toolbar">
+                <button class="btn btn-primary" id="btn-toggle-webcam">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                  <span id="webcam-btn-text">Start Camera</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-capture-scan">
+                  Scan Now
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Colorimetry, ML Decision & Diagnosis Column -->
+          <div class="studio-right">
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <div class="sch-left">
+                  <h2>Food Safety Result</h2>
+                  <span class="sch-sub">AI-powered freshness analysis</span>
+                </div>
+                <div class="sch-badges">
+                  <span class="status-pill safe" id="food-domain-badge">FOOD DETECTED</span>
+                  <span class="ml-badge-latency hidden" id="ml-latency-chip">⚡ 3.4 ms</span>
+                  <span class="status-pill safe" id="vision-verdict-pill">FRESH</span>
+                </div>
+              </div>
+
+              <!-- ML Softmax Confidence Gauge -->
+              <div class="ml-confidence-card">
+                <div class="mlc-header">
+                  <span class="mlc-title">Detection Confidence</span>
+                  <span class="mlc-model-tag font-mono"></span>
+                </div>
+                <div class="mlc-prob-bars">
+                  <div class="prob-bar-col" id="prob-row-fresh">
+                    <div class="pbc-label"><span>Fresh</span><strong id="prob-val-fresh" class="text-green font-mono">96.4%</strong></div>
+                    <div class="pbc-track"><div id="prob-bar-fresh" class="pbc-fill fresh" style="width: 96.4%;"></div></div>
+                  </div>
+                  <div class="prob-bar-col" id="prob-row-warn">
+                    <div class="pbc-label"><span>Consume Soon</span><strong id="prob-val-warn" class="text-amber font-mono">3.1%</strong></div>
+                    <div class="pbc-track"><div id="prob-bar-warn" class="pbc-fill warning" style="width: 3.1%;"></div></div>
+                  </div>
+                  <div class="prob-bar-col" id="prob-row-spoil">
+                    <div class="pbc-label"><span>Spoiled</span><strong id="prob-val-spoil" class="text-red font-mono">0.5%</strong></div>
+                    <div class="pbc-track"><div id="prob-bar-spoil" class="pbc-fill danger" style="width: 0.5%;"></div></div>
+                  </div>
+                  <div class="prob-bar-col hidden" id="prob-row-notfood">
+                    <div class="pbc-label"><span>Non-Food Object</span><strong id="prob-val-notfood" class="text-amber font-mono">0.0%</strong></div>
+                    <div class="pbc-track"><div id="prob-bar-notfood" class="pbc-fill warning" style="width: 0%;"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kinetic RUL Remaining Shelf-Life Card -->
+              <div class="shelf-life-kinetic-card" id="card-kinetic-rul">
+                <div class="slk-left">
+                  <span class="slk-label">Estimated Remaining Shelf Life</span>
+                  <strong class="slk-hours font-mono" id="ml-rul-hours">48.0 Hours</strong>
+                </div>
+                <div class="slk-right">
+                  <span class="slk-chip font-mono hidden" id="ml-k-factor">k(T): 1.00x</span>
+                  <span class="slk-sub" id="ml-rul-range">Safe window: 40.8h - 55.2h</span>
+                </div>
+              </div>
+
+              <!-- Spectral Colorimetry & Degradation Bars -->
+              <div class="colorimetry-bars-container">
+                <div class="bar-metric-unit">
+                  <div class="bmu-header">
+                    <span>Freshness Level</span>
+                    <strong class="font-mono text-green" id="metric-fresh-pigment">94%</strong>
+                  </div>
+                  <div class="bmu-track"><div class="bmu-fill fresh" id="bar-fresh-pigment" style="width: 94%;"></div></div>
+                </div>
+
+                <div class="bar-metric-unit">
+                  <div class="bmu-header">
+                    <span>Color Change &amp; Oxidation</span>
+                    <strong class="font-mono text-amber" id="metric-oxidation">6%</strong>
+                  </div>
+                  <div class="bmu-track"><div class="bmu-fill warning" id="bar-oxidation" style="width: 6%;"></div></div>
+                </div>
+
+                <div class="bar-metric-unit">
+                  <div class="bmu-header">
+                    <span>Mold Detection</span>
+                    <strong class="font-mono text-red" id="metric-mold">0%</strong>
+                  </div>
+                  <div class="bmu-track"><div class="bmu-fill danger" id="bar-mold" style="width: 0%;"></div></div>
+                </div>
+              </div>
+
+              <!-- Explainable AI (XAI) Feature Attribution -->
+              <div class="xai-attribution-panel">
+                <div class="xai-header">
+                  <span>Why This Decision Was Made</span>
+                  <span class="xai-sub">Key factors that determined the result</span>
+                </div>
+                <div class="xai-bars-list" id="xai-features-container">
+                  <!-- Dynamically populated XAI items -->
+                </div>
+              </div>
+
+              <!-- Diagnosis Card -->
+              <div class="diagnosis-summary-box">
+                <strong id="vision-verdict-title">Healthy Tissue Characteristics Verified</strong>
+                <p id="vision-verdict-desc">Optimal surface hue and reflectance. Zero discoloration, grayish oxidation, or fungal spore colonies detected.</p>
+              </div>
+
+              <!-- Multimodal Unified Banner -->
+              <div class="multimodal-unified-card" id="multimodal-summary-banner">
+                <span class="muc-icon" id="mms-icon">🛡️</span>
+                <div class="muc-body">
+                  <strong id="mms-headline">Overall Result: SAFE &amp; COMPLIANT</strong>
+                  <span id="mms-sub">Camera inspection and cold storage sensor readings are within safe limits.</span>
+                </div>
+              </div>
+
+              <button class="btn btn-outline w-full" id="btn-log-visual-audit">
+                + Save Inspection Report
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 3: PHYSICAL BUZZER & ALARM CONTROLLER (GPIO 23)
+           ================================================================== -->
+      <section class="feature-page" id="page-buzzer">
+        <div class="buzzer-page-layout">
+          
+          <div class="card-large">
+            <div class="card-head">
+              <div>
+                <h2>Safety Alarm Controller</h2>
+                <span class="card-sub">Physical buzzer alerts for temperature violations</span>
+              </div>
+              <span class="status-pill neutral" id="buzzer-hardware-state-pill">BUZZER: STANDBY</span>
+            </div>
+
+            <!-- Buzzer Status Display -->
+            <div class="buzzer-state-hero">
+              <div class="buzzer-icon-large" id="buzzer-icon-visual">🔊</div>
+              <div class="buzzer-hero-info">
+                <h3 id="buzzer-status-headline">Safety Alarm: Ready</h3>
+                <p id="buzzer-status-subtext">The alarm sounds automatically when storage temperature goes above safe limits. You can also test it manually below.</p>
+              </div>
+            </div>
+
+            <!-- Manual Test Buttons -->
+            <div class="buzzer-test-actions">
+              <button class="btn btn-primary" id="btn-buzzer-chirp">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                Quick Test Beep
+              </button>
+              <button class="btn btn-secondary" id="btn-buzzer-pattern">
+                Hazard Warning Pulse (3x)
+              </button>
+              <button class="btn btn-danger" id="btn-buzzer-continuous">
+                Continuous Alarm (Critical Hazard)
+              </button>
+              <button class="btn btn-outline" id="btn-buzzer-silence">
+                Silence / Stop Alarm
+              </button>
+            </div>
+
+            <!-- Automated Threshold Logic -->
+            <div class="buzzer-rules-grid">
+              <div class="rule-box">
+                <div class="rule-title text-green">Safe Holding (Temperature &le; 4.5°C / 40°F)</div>
+                <div class="rule-body">Alarm is silent. Cold storage temperatures meet health hygiene regulations.</div>
+              </div>
+              <div class="rule-box">
+                <div class="rule-title text-amber">Warning Range (4.5°C &lt; Temp &le; 12.0°C)</div>
+                <div class="rule-body">Warning beep sounds every 2 seconds to alert staff that refrigerator doors may be open.</div>
+              </div>
+              <div class="rule-box">
+                <div class="rule-title text-red">Critical Warm Alert (Temp &gt; 12.0°C)</div>
+                <div class="rule-body">Continuous emergency siren sounds with flashing red alert light. Immediate staff inspection required.</div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 4: TEST SUITE & DATASETS VALIDATION
+           ================================================================== -->
+      <section class="feature-page" id="page-testing">
+        <div class="testing-page-layout">
+          
+          <div class="card-large">
+            <div class="card-head">
+              <div>
+                <h2>Food Freshness Sample Library</h2>
+                <span class="card-sub">Reference standards of fresh vs. spoiled foods for kitchen staff training</span>
+              </div>
+              <button class="btn btn-primary" id="btn-run-all-tests">
+                Verify All Samples
+              </button>
+            </div>
+
+            <!-- Datasets Grid -->
+            <div class="dataset-samples-master-grid">
+              
+              <div class="dataset-item-card" data-sample-key="fresh_chicken">
+                <div class="dic-preview" id="dic-preview-fresh_chicken"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🍗 Fresh Chicken Breast</strong>
+                    <span class="status-pill safe">Ground Truth: FRESH</span>
+                  </div>
+                  <p>Uniform healthy pinkish myoglobin tone, firm tissue structure, zero microbial slime.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="fresh_chicken">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="spoiled_chicken">
+                <div class="dic-preview" id="dic-preview-spoiled_chicken"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🤢 Spoiled Chicken Breast</strong>
+                    <span class="status-pill danger">Ground Truth: SPOILED</span>
+                  </div>
+                  <p>Advanced sulfmyoglobin oxidation: dull greenish-gray hue, microbial surface degradation.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="spoiled_chicken">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="fresh_fish">
+                <div class="dic-preview" id="dic-preview-fresh_fish"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🐟 Fresh Salmon Fillet</strong>
+                    <span class="status-pill safe">Ground Truth: FRESH</span>
+                  </div>
+                  <p>Vibrant natural astaxanthin carotenoid pink, moist intact muscle striations.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="fresh_fish">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="spoiled_fish">
+                <div class="dic-preview" id="dic-preview-spoiled_fish"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🥀 Spoiled Fish Fillet</strong>
+                    <span class="status-pill danger">Ground Truth: SPOILED</span>
+                  </div>
+                  <p>Proteolysis decomposition, brownish hue, dangerous histamine accumulation risk.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="spoiled_fish">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="fresh_cheese">
+                <div class="dic-preview" id="dic-preview-fresh_cheese"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🧀 Fresh Soft Cheese</strong>
+                    <span class="status-pill safe">Ground Truth: FRESH</span>
+                  </div>
+                  <p>Clean creamy ivory-yellow curd, intact moisture, lactic acid preservation balance.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="fresh_cheese">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="moldy_cheese">
+                <div class="dic-preview" id="dic-preview-moldy_cheese"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🍄 Moldy Spoiled Cheese</strong>
+                    <span class="status-pill danger">Ground Truth: SPOILED</span>
+                  </div>
+                  <p>Severe Penicillium & Aspergillus fungal mycelium colony clusters covering rind.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="moldy_cheese">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="fresh_bread">
+                <div class="dic-preview" id="dic-preview-fresh_bread"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🍞 Fresh Baked Bread Loaf</strong>
+                    <span class="status-pill safe">Ground Truth: FRESH</span>
+                  </div>
+                  <p>Golden-brown baked crust, clean airy white crumb, zero fungal mold mycelium.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="fresh_bread">Load Sample</button>
+                </div>
+              </div>
+
+              <div class="dataset-item-card" data-sample-key="moldy_bread">
+                <div class="dic-preview" id="dic-preview-moldy_bread"></div>
+                <div class="dic-meta">
+                  <div class="dic-header">
+                    <strong>🍞 Moldy Spoiled Bread</strong>
+                    <span class="status-pill danger">Ground Truth: SPOILED</span>
+                  </div>
+                  <p>Extensive Rhizopus & Penicillium blue-green/dark mold colonies on crust.</p>
+                  <button class="btn-micro btn-test-sample" data-sample="moldy_bread">Load Sample</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Benchmark Results Container -->
+            <div class="benchmark-results-box" id="benchmark-results-box">
+              <div class="br-stat">
+                <span class="br-label">Food Safety Verification:</span>
+                <strong class="font-mono text-green" id="bm-accuracy-stat">100.0% (8/8 Passed)</strong>
+              </div>
+              <div class="br-stat">
+                <span class="br-label">Safety Compliance:</span>
+                <strong class="font-mono text-green" id="bm-fpr-stat">100% Certified</strong>
+              </div>
+              <div class="br-stat">
+                <span class="br-label">Inspection Speed:</span>
+                <strong class="font-mono" id="bm-latency-stat">Instant Real-Time</strong>
+              </div>
+            </div>
+
+            <!-- Hotel Quality Assurance Guide -->
+            <div class="hotel-qa-guide-card">
+              <div class="mbc-header">
+                <div>
+                  <h3>Kitchen Quality &amp; Hygiene Standards</h3>
+                  <span class="mbc-sub">Automatic visual detection of spoilage, surface bacteria discoloration, and mold</span>
+                </div>
+                <span class="status-pill safe">HACCP Certified</span>
+              </div>
+
+              <div class="hotel-qa-grid">
+                <div class="qa-feature-item">
+                  <div class="qa-icon">🍗</div>
+                  <div class="qa-text">
+                    <strong>Meat &amp; Poultry Inspection</strong>
+                    <p>Detects surface graying, slimy oxidation, and discoloration before cooking.</p>
+                  </div>
+                </div>
+                <div class="qa-feature-item">
+                  <div class="qa-icon">🐟</div>
+                  <div class="qa-text">
+                    <strong>Seafood Freshness Check</strong>
+                    <p>Monitors color breakdown and texture to guarantee freshness and prevent foodborne illness.</p>
+                  </div>
+                </div>
+                <div class="qa-feature-item">
+                  <div class="qa-icon">🧀</div>
+                  <div class="qa-text">
+                    <strong>Dairy &amp; Cheese Mold Detection</strong>
+                    <p>Instantly flags microscopic mold spores and surface decomposition on dairy items.</p>
+                  </div>
+                </div>
+                <div class="qa-feature-item">
+                  <div class="qa-icon">🛡️</div>
+                  <div class="qa-text">
+                    <strong>Food Waste &amp; Cost Control</strong>
+                    <p>Calculates remaining safe shelf life in hours so chef managers can prep food before it expires.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 5: HACCP COMPLIANCE AUDIT REGISTRY
+           ================================================================== -->
+      <section class="feature-page" id="page-haccp">
+        <div class="haccp-page-layout">
+          
+          <div class="card-large">
+            <div class="card-head">
+              <div>
+                <h2>HACCP Food Safety &amp; Compliance Audit Registry</h2>
+                <span class="card-sub" id="log-count-text">3 audit logs registered</span>
+              </div>
+              <div class="header-btn-row">
+                <button class="btn btn-primary" id="btn-log-current">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Log Current Sample
+                </button>
+                <button class="btn btn-outline" id="btn-export-csv">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export CSV
+                </button>
+                <button class="btn btn-ghost text-red" id="btn-clear-logs">
+                  Clear Registry
+                </button>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive-wrapper">
+              <table class="audit-table-master" id="compliance-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Sample ID</th>
+                    <th>Food Category</th>
+                    <th>Cold Temperature</th>
+                    <th>Relative Humidity</th>
+                    <th>HACCP Status</th>
+                    <th>Regulatory Action &amp; Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="compliance-table-body">
+                  <!-- Dynamically rendered rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-footer-status">
+              <span>Standard: Codex Alimentarius General Principles of Food Hygiene (CXC 1-1969)</span>
+              <span>Audit Chain Integrity: Verified Non-Repudiation</span>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PAGE 6: REFRIGERATOR SENSOR SETUP & DEVICE GUIDE
+           ================================================================== -->
+      <section class="feature-page" id="page-hardware">
+        <div class="hardware-page-layout">
+          
+          <div class="card-large">
+            <div class="card-head">
+              <div>
+                <h2>Kitchen Sensor Device Setup</h2>
+                <span class="card-sub">Plug-and-play temperature and humidity monitoring for walk-in coolers and storage rooms</span>
+              </div>
+              <span class="status-pill safe">Plug &amp; Play Ready</span>
+            </div>
+
+            <!-- Visual 3-Step Setup Guide -->
+            <div class="hotel-setup-steps-grid">
+              <div class="setup-step-card">
+                <div class="step-badge">Step 1</div>
+                <div class="step-icon">🔌</div>
+                <h4>Connect the Sensor Unit</h4>
+                <p>Plug the FreshTrack sensor unit into any kitchen computer, tablet, or USB port using the provided cable.</p>
+              </div>
+
+              <div class="setup-step-card">
+                <div class="step-badge">Step 2</div>
+                <div class="step-icon">❄️</div>
+                <h4>Place in Cold Storage</h4>
+                <p>Mount the sensor probe inside your walk-in cooler, freezer, or food prep station to monitor temperatures.</p>
+              </div>
+
+              <div class="setup-step-card">
+                <div class="step-badge">Step 3</div>
+                <div class="step-icon">🟢</div>
+                <h4>Automatic Monitoring</h4>
+                <p>Click "Connect USB Sensor" on the left menu. Live temperatures update every second and alarms sound automatically if it gets too warm.</p>
+              </div>
+            </div>
+
+            <!-- Device Indicator Lights Guide -->
+            <div class="device-lights-card">
+              <div class="card-section-title">
+                <h3>Hardware Indicator Lights &amp; Display Guide</h3>
+                <span class="card-sub">What the lights on your kitchen sensor unit mean</span>
+              </div>
+
+              <div class="lights-grid">
+                <div class="light-item">
+                  <div class="light-indicator green"></div>
+                  <div class="light-info">
+                    <strong>Green Indicator Light</strong>
+                    <p>Temperature is safe (below 4°C / 40°F). All cold-chain standards are met.</p>
+                  </div>
+                </div>
+
+                <div class="light-item">
+                  <div class="light-indicator red"></div>
+                  <div class="light-info">
+                    <strong>Red Light &amp; Audible Siren</strong>
+                    <p>Warning! Temperature is too warm. Kitchen staff should check the refrigerator door immediately.</p>
+                  </div>
+                </div>
+
+                <div class="light-item">
+                  <div class="light-indicator blue"></div>
+                  <div class="light-info">
+                    <strong>Front LCD Screen</strong>
+                    <p>Shows current live temperature and humidity directly in the kitchen for line cooks.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global App Footer -->
+    <footer class="app-global-footer">
+      <span>FreshTrack AI Enterprise &bull; Hotel &amp; Restaurant Operations</span>
+      <span>Cold Storage Sensor Active &bull; Audio Alarm Ready &bull; Kitchen Monitor Online</span>
+      <span>HACCP Compliance Standard: Codex Alimentarius CAC/RCP 1-1969</span>
+    </footer>
+
+    </div> <!-- /.app-main-content -->
+  </div> <!-- /.app-shell-container -->
+
+  <script src="ml_engine.js?v=realtime_v6_trained"></script>
+  <script src="dataset_samples.js?v=realtime_v6_trained"></script>
+  <script src="app.js?v=realtime_v6_trained"></script>
+</body>
+</html>
